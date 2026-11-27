@@ -29,10 +29,14 @@ h2.sec{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);margi
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.9)}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,40,.25),rgba(14,22,40,.78) 75%)}
 .hero .inner{position:relative;text-align:center;color:#FFF9EF;padding:60px 18px;animation:rise 1.2s ease both .2s}
-.hero .dear{font-family:'Dancing Script',cursive;font-size:clamp(26px,4.5vw,40px);color:var(--gold);min-height:1.2em;margin-bottom:10px}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(40px,8vw,84px);margin:10px 0 6px;letter-spacing:1px}
-.hero .name{font-size:clamp(18px,3vw,26px);font-weight:700;letter-spacing:2px;color:var(--gold)}
-.hero .tag{margin-top:14px;font-size:14px;opacity:.9}
+.hero .dear{font-family:'Dancing Script',cursive;font-size:clamp(28px,4.6vw,42px);color:var(--gold);line-height:1.2;min-height:1.2em;margin-bottom:14px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,8vw,86px);line-height:1.1;margin:10px 0 0;letter-spacing:.5px}
+.hero .name{font-size:clamp(18px,2.8vw,24px);font-weight:800;letter-spacing:4px;color:var(--gold)}
+.hero .tag{margin-top:8px;font-size:14.5px;opacity:.85}
+.invite{font-size:13px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(255,249,239,.88)}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;width:min(260px,60%);margin:16px auto 14px;color:var(--gold);font-size:10px}
+.orn i{flex:1;height:1px;background:currentColor;opacity:.7}
+@media (max-width:480px){.invite{letter-spacing:2.5px;font-size:11.5px}.hero .tag .sep{display:none}.hero .tag .sch{display:block}}
 .hero .down{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#FFF9EF;font-size:26px;animation:bob 1.6s infinite}
 .hx{display:grid;grid-template-columns:1fr 1fr;margin:26px auto 0;max-width:560px;background:rgba(255,249,239,.08);border:1px solid rgba(255,249,239,.22);border-radius:18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-align:left}
 .hx>div{padding:16px 22px}
@@ -41,11 +45,11 @@ h2.sec{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);margi
 .hx b{display:block;font-size:16.5px;margin-top:6px}
 .hx small{display:block;font-size:13px;opacity:.8;margin-top:2px}
 .hb{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
-.hb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:#FFF9EF;border:1px solid rgba(255,249,239,.4);transition:background .2s,color .2s}
+.hb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:#FFF9EF;border:1px solid rgba(255,249,239,.4);transition:background .2s,color .2s;width:230px;justify-content:center}
 .hb a.pri{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .hb a:hover{background:#FFF9EF;color:var(--ink)}
 .hb svg{width:16px;height:16px}
-@media (max-width:560px){.hx{grid-template-columns:1fr}.hx>div+div{border-left:0;border-top:1px solid rgba(255,249,239,.22)}.hx>div{padding:14px 18px}}
+@media (max-width:560px){.hb a{width:auto;flex:1 1 0;padding:0 12px}.hx{grid-template-columns:1fr}.hx>div+div{border-left:0;border-top:1px solid rgba(255,249,239,.22)}.hx>div{padding:14px 18px}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
 .confetti{position:absolute;top:-12px;width:9px;height:14px;opacity:.85;animation:fall linear infinite}
@@ -117,18 +121,19 @@ h2.sec{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);margi
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);border:none;font:700 17px 'Be Vietnam Pro',sans-serif;padding:16px 34px;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px rgba(227,182,84,.45);transition:transform .25s}
 .btn:hover{transform:translateY(-3px)}
 .btn[disabled]{opacity:.6;cursor:wait}
+.gift{font-size:clamp(17px,2.4vw,20px);font-weight:700;letter-spacing:.3px;color:var(--gold);max-width:620px;margin:40px auto 0;padding:0 20px}
 footer{background:var(--ink);color:#8D9AB0;text-align:center;font-size:12.5px;padding:0 20px 34px}
 
 /* ===== CARD (hidden, for export) ===== */
 #card{position:fixed;left:-20000px;top:0;width:1080px;background:var(--cream);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif}
 #card .c-top{background:var(--ink);color:#FFF9EF;display:grid;grid-template-columns:150px 1fr 168px;gap:30px;align-items:center;padding:34px 36px}
 #card .c-photo{width:150px;height:190px;border-radius:12px;background:url(assets/main.jpg) center 20%/cover no-repeat;border:3px solid var(--gold)}
-#card .c-kick{letter-spacing:5px;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--gold)}
-#card .c-guest{font-family:'Dancing Script',cursive;font-size:66px;font-weight:700;line-height:1.15;color:#FFF9EF;margin:2px 0 6px}
-#card .c-line{font-size:20px;color:rgba(255,249,239,.85)}
-#card .c-line b{font-family:'Playfair Display',serif;font-size:27px;font-weight:800;color:#FFF9EF}
-#card .c-line b.me{color:var(--gold)}
-#card .c-sub{font-size:14px;color:rgba(255,249,239,.6);margin-top:8px;letter-spacing:.5px}
+#card .c-guest{font-family:'Dancing Script',cursive;font-size:40px;font-weight:700;line-height:1.2;color:var(--gold);margin-bottom:6px}
+#card .invite{font-size:13.5px}
+#card .c-title{font-family:'Playfair Display',serif;font-size:58px;font-weight:800;line-height:1.1;color:#FFF9EF;margin:6px 0 0}
+#card .orn{margin:12px 0 10px;width:220px}
+#card .c-name{font-size:20px;font-weight:800;letter-spacing:4px;color:var(--gold)}
+#card .c-sub{font-size:15px;color:rgba(255,249,239,.78);margin-top:4px}
 #card .c-qr{background:#FFF9EF;color:var(--ink);border-radius:14px;padding:12px 12px 10px;text-align:center}
 #card .c-qr img{width:144px;height:144px;display:block;margin:0 auto}
 #card .c-qr b{display:block;font-size:13px;margin-top:6px;line-height:1.3}
@@ -152,7 +157,7 @@ footer{background:var(--ink);color:#8D9AB0;text-align:center;font-size:12.5px;pa
 #card .c-mapbox .sw{width:18px;height:18px}
 #card .c-mapbox .hd{font-size:17px;margin-top:22px}
 #card .c-mapbox .cols2{column-gap:44px}
-#card .c-foot{background:var(--ink);color:#FFF9EF;text-align:center;padding:20px;font-size:17px}
+#card .c-foot{background:var(--ink);color:var(--gold);text-align:center;padding:22px 30px;font-size:21px;font-weight:700;letter-spacing:.3px}
 #card .c-foot b{color:var(--gold)}
 
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
@@ -168,10 +173,11 @@ footer{background:var(--ink);color:#8D9AB0;text-align:center;font-size:12.5px;pa
   <div id="confetti"></div>
   <div class="inner">
     <div class="dear" id="dearHero"></div>
-    <div style="letter-spacing:5px;font-size:13px;font-weight:700;color:var(--gold)">TRÂN TRỌNG KÍNH MỜI</div>
+    <div class="invite">Trân trọng kính mời tham dự</div>
     <h1>Lễ Tốt Nghiệp</h1>
+    <div class="orn" aria-hidden="true"><i></i>◆<i></i></div>
     <div class="name">TRẦN THÁI NHẬT</div>
-    <div class="tag">Cử nhân Công nghệ Thông tin · fit@hcmus</div>
+    <div class="tag">Cử nhân Công nghệ Thông tin<span class="sep"> · </span><span class="sch">Trường ĐH Khoa học Tự nhiên</span></div>
     <div class="hx">
       <div><span>Thời gian</span><b>16:00 – 17:00</b><small>Chúa Nhật, 06/12/2026</small></div>
       <div><span>Địa điểm</span><b>ĐH Khoa học Tự nhiên · CS1</b><small>227 Nguyễn Văn Cừ, Q.5, TP.HCM</small></div>
@@ -179,7 +185,6 @@ footer{background:var(--ink);color:#8D9AB0;text-align:center;font-size:12.5px;pa
     <div class="hb">
       <a class="pri" href="#map">Xem sơ đồ đường đi</a>
       <a href="tel:0584606179"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0584 606 179</a>
-      <a href="https://zalo.me/0584606179" target="_blank" rel="noopener">Zalo</a>
     </div>
   </div>
   <a class="down" href="#map" aria-label="Xuống sơ đồ">▾</a>
@@ -313,10 +318,10 @@ footer{background:var(--ink);color:#8D9AB0;text-align:center;font-size:12.5px;pa
 
 <!-- PRINT -->
 <section class="printsec" id="print">
-  <span class="kicker" style="color:var(--amber)">Mang theo lời mời</span>
   <h2 class="sec" style="color:#FFF9EF">In thiệp mời</h2>
-  <p style="opacity:.75;font-size:14px;max-width:460px;margin:6px auto 28px">Tải thiệp (ảnh PNG) gồm thông tin buổi lễ, ảnh chính và sơ đồ đường đi — có tên của bạn trên thiệp.</p>
+  <p style="opacity:.8;font-size:15px;max-width:560px;margin:6px auto 28px;padding:0 20px">Lưu thiệp về máy để khỏi quên ngày, khỏi lạc giữa trường nhé!</p>
   <button class="btn" id="btnPrint">🖨 In thiệp của bạn</button>
+  <p class="gift">Sự có mặt của mọi người đã là món quà quý nhất — xin đừng bận tâm chuyện quà cáp.</p>
 </section>
 <footer>Trần Thái Nhật · Lễ tốt nghiệp 06/12/2026 · made with ♥</footer>
 
@@ -334,12 +339,14 @@ footer{background:var(--ink);color:#8D9AB0;text-align:center;font-size:12.5px;pa
   <div class="c-top">
     <div class="c-photo"></div>
     <div>
-      <div class="c-kick">Trân trọng kính mời</div>
-      <div class="c-guest" id="cardGuest">Bạn</div>
-      <div class="c-line">đến dự <b>Lễ Tốt Nghiệp</b> của <b class="me">Trần Thái Nhật</b></div>
-      <div class="c-sub">Cử nhân Công nghệ Thông tin · FIT – ĐH Khoa học Tự nhiên</div>
+      <div class="c-guest" id="cardGuest">Thân gửi bạn,</div>
+      <div class="invite">Trân trọng kính mời tham dự</div>
+      <div class="c-title">Lễ Tốt Nghiệp</div>
+      <div class="orn"><i></i>◆<i></i></div>
+      <div class="c-name">TRẦN THÁI NHẬT</div>
+      <div class="c-sub">Cử nhân Công nghệ Thông tin · Trường ĐH Khoa học Tự nhiên</div>
     </div>
-    <div class="c-qr"><img id="cardQr" alt=""><b>Quét để xem chi tiết<br>&amp; in thiệp</b></div>
+    <div class="c-qr"><img id="cardQr" alt=""><b>Quét để xem<br>chi tiết</b></div>
   </div>
   <div class="c-info">
     <div><span>Thời gian</span><b>16:00 – 17:00</b><small>Chúa Nhật, 06/12/2026</small></div>
@@ -347,13 +354,13 @@ footer{background:var(--ink);color:#8D9AB0;text-align:center;font-size:12.5px;pa
     <div><span>Liên hệ</span><b>0584 606 179</b><small>Zalo · Messenger · Telegram</small></div>
   </div>
   <div class="c-body">
-    <div class="c-maph"><h2>Sơ đồ Cơ sở 1</h2><p>Pin đỏ là cổng chính — nơi mình đón bạn</p></div>
+    <div class="c-maph"><h2>Sơ đồ Cơ sở 1</h2><p>Mình đón bạn ở cổng chính (pin đỏ)</p></div>
     <div class="c-mapbox">
       <img class="c-map" id="cardMap" alt="">
       <div class="legend" id="cardLegend"></div>
     </div>
   </div>
-  <div class="c-foot">Sự hiện diện của bạn là niềm vinh hạnh của mình · <b>Hẹn gặp bạn 16:00, 06/12</b></div>
+  <div class="c-foot">Sự có mặt của mọi người đã là món quà quý nhất — xin đừng bận tâm chuyện quà cáp.</div>
 </div>
 </div>
 
@@ -370,7 +377,7 @@ function guestName(){
 const g=guestName();
 if(g){
   document.getElementById('dearHero').textContent='Thân gửi '+g+',';
-  document.getElementById('cardGuest').textContent=g;
+  document.getElementById('cardGuest').textContent='Thân gửi '+g+',';
   document.title='Thân gửi '+g+' · Lễ Tốt Nghiệp Trần Thái Nhật';
 }
 
