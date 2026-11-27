@@ -467,7 +467,7 @@ document.getElementById('btnPrint').onclick=async function(){
   const btn=this;btn.disabled=true;btn.textContent='Đang tạo thiệp…';
   try{
     const cm=document.getElementById('cardMap');
-    cm.src=await htmlToImage.toJpeg(document.getElementById('mapBox'),{pixelRatio:2,quality:.92,backgroundColor:'#F4EEE1',style:{transform:'none'}});
+    cm.src=await htmlToImage.toJpeg(document.getElementById('mapBox'),{pixelRatio:2,quality:.92,backgroundColor:'#F4EEE1',style:{transform:'none',margin:'0'}});
     await cm.decode();
     const qr=qrcode(0,'M');const link=location.origin+'/?'+(g?'to='+encodeURIComponent(g)+'&':'')+'in=1';
     qr.addData(link);qr.make();
