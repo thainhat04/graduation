@@ -492,6 +492,21 @@ async function showSave(png,name){
   btn.onclick=async()=>{try{await navigator.share({files:[file]});}catch(e){}};
 }
 document.getElementById('saveX').onclick=()=>document.getElementById('saveOv').classList.remove('on');
+/* The exporter draws text inside an SVG, where WebKit/in-app browsers often miss the
+   Vietnamese subset of the script font (ư ơ ỹ fall back to another font). Draw the
+   greeting on a canvas in the page itself, where the font is already loaded. It also
+   shrinks long names to fit the line. */
+async function scriptToImg(el){
+  const text=el.dataset.t||(el.dataset.t=el.textContent.trim()),cs=getComputedStyle(el),W=el.clientWidth;
+  let size=parseFloat(cs.fontSize);const font=s=>'700 '+s+'px "Dancing Script"';
+  await document.fonts.load(font(size),text);
+  const c=document.createElement('canvas'),x=c.getContext('2d');x.font=font(size);
+  while(x.measureText(text).width>W-4&&size>22){size-=1;x.font=font(size);}
+  const h=Math.ceil(size*1.4),pr=3;c.width=W*pr;c.height=h*pr;x.scale(pr,pr);
+  x.font=font(size);x.fillStyle=cs.color;x.textBaseline='middle';x.fillText(text,0,h/2);
+  el.innerHTML='<img alt="" style="display:block;width:'+W+'px;height:'+h+'px" src="'+c.toDataURL()+'">';
+  await el.firstChild.decode();
+}
 document.getElementById('btnPrint').onclick=async function(){
   const btn=this;btn.disabled=true;btn.textContent='Đang tạo thiệp…';
   try{
@@ -503,6 +518,7 @@ document.getElementById('btnPrint').onclick=async function(){
     document.getElementById('cardQr').src=qr.createDataURL(6,0);
     const lg=document.getElementById('cardLegend');lg.innerHTML=document.querySelector('.mapsec .legend').innerHTML;
     lg.querySelectorAll('.hd').forEach(h=>{if(h.textContent.includes('TÌM NHANH')){h.nextElementSibling.remove();h.remove();}});
+    await scriptToImg(document.getElementById('cardGuest'));
     await new Promise(r=>setTimeout(r,60));
     const card=document.getElementById('card'),opt={pixelRatio:2,backgroundColor:'#F6F8FB',style:{position:'static',left:'0'}};
     // WebKit (Safari, every iOS browser, Zalo/FB in-app) drops images on the first foreignObject render
