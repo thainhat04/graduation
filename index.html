@@ -107,6 +107,14 @@ h2.sec{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);margi
 .g-thumbs button:hover{opacity:.9;transform:translateY(-3px)}
 .g-thumbs button.on{opacity:1;border-color:var(--gold)}
 @media (max-width:820px){.gal-grid{grid-template-columns:1fr;gap:36px}.gal .kicker,.gal h2.sec,.gal .sub{text-align:center}.g-side{text-align:center}.g-bar{margin-left:auto;margin-right:auto}.g-ctl{justify-content:center}}
+[hidden]{display:none!important}
+.save-ov{position:fixed;inset:0;z-index:70;background:rgba(10,16,30,.96);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.save-ov.on{display:block}
+.save-in{max-width:520px;margin:0 auto;padding:64px 16px 40px;text-align:center;color:#FFF9EF}
+.save-t{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;margin:0 0 16px}
+.save-h{font-size:14.5px;line-height:1.5;opacity:.85;margin:12px 0}
+.save-in img{display:block;width:100%;height:auto;margin-top:18px;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5);-webkit-touch-callout:default;user-select:auto}
+.save-x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,249,239,.35);background:rgba(28,42,67,.8);color:#FFF9EF;font-size:26px;cursor:pointer;z-index:71}
 .lb-ov{position:fixed;inset:0;background:rgba(10,16,30,.94);display:none;align-items:center;justify-content:center;z-index:60;padding:24px;touch-action:none}
 .lb-ov.on{display:flex}
 .lb-ov img{max-width:88vw;max-height:84vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:lbIn .35s ease}
@@ -326,6 +334,16 @@ footer{background:var(--ink);color:#8D9AB0;text-align:center;font-size:12.5px;pa
 <footer>Trần Thái Nhật · Lễ tốt nghiệp 06/12/2026 · made with ♥</footer>
 
 <!-- LIGHTBOX -->
+<div class="save-ov" id="saveOv" role="dialog" aria-label="Lưu thiệp">
+  <button type="button" class="save-x" id="saveX" aria-label="Đóng">×</button>
+  <div class="save-in">
+    <p class="save-t">Thiệp của bạn đây!</p>
+    <button type="button" class="btn" id="saveBtn" hidden>📥 Lưu vào Ảnh</button>
+    <p class="save-h"><span id="saveOr">Hoặc n</span><span id="saveNo" hidden>N</span>hấn giữ vào ảnh → chọn <b>Lưu ảnh</b>.</p>
+    <p class="save-h" id="saveZalo" hidden>Đang mở trong Zalo/Facebook? Nếu không lưu được, bấm <b>⋯</b> góc trên → <b>Mở bằng trình duyệt</b> rồi in lại.</p>
+    <img id="saveImg" alt="Thiệp mời">
+  </div>
+</div>
 <div class="lb-ov" id="lb" role="dialog" aria-label="Xem ảnh">
   <img id="lbImg" alt="">
   <button type="button" class="lb-p" id="lbP" aria-label="Ảnh trước">‹</button>
@@ -463,6 +481,17 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 if(new URLSearchParams(location.search).has('in')){history.scrollRestoration='manual';
   addEventListener('load',()=>setTimeout(()=>{const h=document.documentElement;h.style.scrollBehavior='auto';
     scrollTo(0,document.getElementById('print').offsetTop);h.style.scrollBehavior='';},300));}
+const UA=navigator.userAgent,isPhone=/Android|iPhone|iPad|iPod/i.test(UA)||matchMedia('(pointer:coarse)').matches,
+  inApp=/Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(UA);
+async function showSave(png,name){
+  const ov=document.getElementById('saveOv'),img=document.getElementById('saveImg'),btn=document.getElementById('saveBtn');
+  img.src=png;ov.classList.add('on');document.getElementById('saveZalo').hidden=!inApp;
+  let file=null;try{file=new File([await (await fetch(png)).blob()],name,{type:'image/png'});}catch(e){}
+  const canShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+  btn.hidden=!canShare;document.getElementById('saveOr').hidden=!canShare;document.getElementById('saveNo').hidden=canShare;
+  btn.onclick=async()=>{try{await navigator.share({files:[file]});}catch(e){}};
+}
+document.getElementById('saveX').onclick=()=>document.getElementById('saveOv').classList.remove('on');
 document.getElementById('btnPrint').onclick=async function(){
   const btn=this;btn.disabled=true;btn.textContent='Đang tạo thiệp…';
   try{
@@ -476,12 +505,12 @@ document.getElementById('btnPrint').onclick=async function(){
     lg.querySelectorAll('.hd').forEach(h=>{if(h.textContent.includes('TÌM NHANH')){h.nextElementSibling.remove();h.remove();}});
     await new Promise(r=>setTimeout(r,60));
     const card=document.getElementById('card'),opt={pixelRatio:2,backgroundColor:'#F6F8FB',style:{position:'static',left:'0'}};
-    // ponytail: Safari drops images on the first foreignObject render, so warm up once there
-    if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent))await htmlToImage.toPng(card,opt);
+    // WebKit (Safari, every iOS browser, Zalo/FB in-app) drops images on the first foreignObject render
+    if(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome\/|Android/.test(navigator.userAgent))await htmlToImage.toPng(card,opt);
     const png=await htmlToImage.toPng(card,opt);
-    const a=document.createElement('a');
-    a.download='thiep-moi'+(g?'-'+g.replace(/\s+/g,'-'):'')+'.png';
-    a.href=png;a.click();
+    const name='thiep-moi'+(g?'-'+g.replace(/\s+/g,'-'):'')+'.png';
+    if(isPhone)showSave(png,name);
+    else{const a=document.createElement('a');a.download=name;a.href=png;a.click();}
   }catch(e){alert('Không tạo được thiệp: '+e.message);}
   btn.disabled=false;btn.textContent='🖨 In thiệp của bạn';
 };
