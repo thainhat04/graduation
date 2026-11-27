@@ -1,4 +1,4 @@
-# 🎓 Lễ Tốt Nghiệp · Trần Thái Nhật (nhat2sg)
+# 🎓 Lễ Tốt Nghiệp · Trần Thái Nhật
 
 Website thiệp mời lễ tốt nghiệp — static site, không cần build.
 
