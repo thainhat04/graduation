@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lễ Tốt Nghiệp · Trần Thái Nhật</title>
+<meta property="og:title" content="Thiệp mời Lễ Tốt Nghiệp · Trần Thái Nhật">
+<meta property="og:description" content="16:00–17:00 · Chúa Nhật 06/12/2026 · ĐH Khoa học Tự nhiên, Cơ sở 1 – 227 Nguyễn Văn Cừ, Q.5">
+<meta property="og:image" content="assets/main.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+  --cream:#FBF8F1; --paper:#F4EEE1; --ink:#2B2823; --mut:#6B6353;
+  --accent:#DD7757; --teal:#1F7A6D; --amber:#F0C364; --green:#86B29B; --blue:#7FA7C9; --red:#D7362B;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+img{display:block;max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+h2.sec{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);margin:0 0 6px;text-align:center}
+.sub{text-align:center;color:var(--mut);font-size:14px;margin:0 0 30px}
+.kicker{display:block;text-align:center;letter-spacing:4px;font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--ink)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.9)}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,15,.25),rgba(20,18,15,.78) 75%)}
+.hero .inner{position:relative;text-align:center;color:#FFF9EF;padding:60px 18px;animation:rise 1.2s ease both .2s}
+.hero .dear{font-family:'Dancing Script',cursive;font-size:clamp(26px,4.5vw,40px);color:var(--amber);min-height:1.2em}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(40px,8vw,84px);margin:10px 0 6px;letter-spacing:1px}
+.hero .name{font-size:clamp(18px,3vw,26px);font-weight:700;letter-spacing:2px;color:var(--amber)}
+.hero .tag{margin-top:14px;font-size:14px;opacity:.9}
+.hero .down{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#FFF9EF;font-size:26px;animation:bob 1.6s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+.confetti{position:absolute;top:-12px;width:9px;height:14px;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ===== INFO ===== */
+.info{padding:70px 0 60px;background:var(--cream)}
+.card-info{max-width:680px;margin:0 auto;background:#FFF;border:1px solid #EAE2D2;border-radius:18px;box-shadow:0 14px 40px rgba(43,40,35,.08);padding:34px 30px;text-align:center}
+.card-info .rows{margin-top:20px;display:grid;gap:12px;text-align:left}
+.row{display:flex;gap:14px;align-items:flex-start;font-size:15.5px}
+.row b.lb{flex:none;width:92px;color:var(--mut);font-size:12.5px;letter-spacing:1px;text-transform:uppercase;padding-top:3px}
+.row .vl{font-weight:600}
+.badge-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:2px}
+
+/* ===== MAP ===== */
+.mapsec{background:var(--paper);padding:70px 0}
+.map-scale{width:100%;overflow:hidden}
+#mapBox{width:1000px;height:1050px;position:relative;background:var(--paper);transform-origin:top left;margin:0 auto}
+.b{position:absolute;border-radius:10px;display:flex;flex-direction:column;align-items:center;padding:10px 6px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.nm{font-weight:800;font-size:24px;line-height:1.1}
+.fn{font-size:11px;line-height:1.4;margin-top:6px;font-weight:600}
+.chip{position:absolute;background:#FFF;border-radius:6px;font-size:10.5px;font-weight:600;padding:3px 7px;box-shadow:0 1px 3px rgba(0,0,0,.25);white-space:nowrap}
+.rd{position:absolute;background:#DCD5C4;border-radius:6px}
+.legend{max-width:980px;margin:26px auto 0;padding:0 10px}
+.lg{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;margin:4px 14px 4px 0}
+.sw{width:15px;height:15px;border-radius:5px;display:inline-block}
+.qf{font-size:13px;line-height:1.5;display:flex;gap:8px;align-items:baseline;margin:5px 0}
+.qf b{flex:none;background:var(--ink);color:#FFF;border-radius:5px;padding:1px 7px;font-size:11.5px}
+.vt{display:inline-block;background:#E8E2D4;color:#4A4437;border-radius:4px;padding:0 5px;font-size:10px;font-weight:800}
+.cols2{columns:2 340px;column-gap:40px}
+.hd{font-size:13px;font-weight:800;letter-spacing:.5px;color:var(--mut);margin:18px 0 6px}
+
+/* ===== GALLERY ===== */
+.gal{padding:70px 0;overflow:hidden}
+.strip{display:flex;gap:16px;width:max-content;animation:slide 40s linear infinite;margin-bottom:16px}
+.strip.rev{animation-direction:reverse;animation-duration:48s}
+.strip:hover{animation-play-state:paused}
+.strip img{height:190px;width:auto;border-radius:12px;box-shadow:0 8px 22px rgba(43,40,35,.18);cursor:pointer;transition:transform .35s}
+.strip img:hover{transform:scale(1.06) rotate(-1deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.polar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:40px}
+.pol{background:#FFF;padding:10px 10px 30px;border-radius:6px;box-shadow:0 10px 26px rgba(43,40,35,.14);transform:rotate(var(--r)) translateY(30px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.25,1),opacity .7s;cursor:pointer}
+.pol img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
+.pol.show{opacity:1;transform:rotate(var(--r))}
+.pol:hover{transform:rotate(0) scale(1.05)!important;z-index:2;position:relative}
+.lb-ov{position:fixed;inset:0;background:rgba(20,18,15,.9);display:none;align-items:center;justify-content:center;z-index:60;padding:24px}
+.lb-ov.on{display:flex}
+.lb-ov img{max-width:92vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* ===== PRINT ===== */
+.printsec{padding:80px 0 100px;background:var(--ink);color:#FFF9EF;text-align:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#FFF;border:none;font:700 17px 'Be Vietnam Pro',sans-serif;padding:16px 34px;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px rgba(221,119,87,.45);transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn[disabled]{opacity:.6;cursor:wait}
+footer{background:var(--ink);color:#8d867a;text-align:center;font-size:12.5px;padding:0 20px 34px}
+
+/* ===== CARD (hidden, for export) ===== */
+#card{position:fixed;left:-20000px;top:0;width:900px;background:var(--cream);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;border:14px solid var(--accent);padding:46px 50px;text-align:center}
+#card .c-kick{letter-spacing:6px;font-size:14px;font-weight:700;color:var(--teal)}
+#card h1{font-family:'Playfair Display',serif;font-size:52px;margin:10px 0 2px}
+#card .c-dear{font-family:'Dancing Script',cursive;font-size:38px;color:var(--accent);margin:14px 0 4px;min-height:1.1em}
+#card img.c-main{width:430px;margin:20px auto;border-radius:14px;box-shadow:0 14px 34px rgba(43,40,35,.25)}
+#card .c-rows{display:inline-block;text-align:left;font-size:19px;line-height:2;font-weight:600}
+#card .c-rows b{color:var(--teal)}
+#card img.c-map{width:100%;margin-top:26px;border-radius:12px;border:1px solid #E3DAC6}
+#card .c-foot{margin-top:18px;font-size:14px;color:var(--mut)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img class="bg" src="assets/main.jpg" alt="Trần Thái Nhật">
+  <div class="veil"></div>
+  <div id="confetti"></div>
+  <div class="inner">
+    <div class="dear" id="dearHero"></div>
+    <div style="letter-spacing:5px;font-size:13px;font-weight:700;color:#F0C364">TRÂN TRỌNG KÍNH MỜI</div>
+    <h1>Lễ Tốt Nghiệp</h1>
+    <div class="name">TRẦN THÁI NHẬT · nhat2sg</div>
+    <div class="tag">Cử nhân Công nghệ Thông tin · fit@hcmus</div>
+    <div class="tag" style="margin-top:22px">
+      <span style="background:rgba(255,249,239,.14);border:1px solid rgba(255,249,239,.35);padding:10px 18px;border-radius:999px">
+        16:00 – 17:00 · Chúa Nhật, 06/12/2026
+      </span>
+    </div>
+  </div>
+  <a class="down" href="#info">▾</a>
+</section>
+
+<!-- INFO -->
+<section class="info" id="info">
+  <div class="wrap reveal">
+    <span class="kicker">Thông tin buổi lễ</span>
+    <h2 class="sec">Hẹn gặp bạn ở đó</h2>
+    <p class="sub">Sự hiện diện của bạn là niềm vinh hạnh của mình</p>
+    <div class="card-info">
+      <div style="font-family:'Playfair Display',serif;font-size:26px">Trần Thái Nhật <span style="color:var(--mut);font-size:16px">(nhat2sg)</span></div>
+      <div class="rows">
+        <div class="row"><b class="lb">Thời gian</b><span class="vl"><span class="badge-dot"></span>16:00 – 17:00</span></div>
+        <div class="row"><b class="lb">Ngày</b><span class="vl"><span class="badge-dot"></span>Chúa Nhật, 06/12/2026</span></div>
+        <div class="row"><b class="lb">Địa điểm</b><span class="vl"><span class="badge-dot"></span>Trường ĐH Khoa học Tự nhiên – Cơ sở 1<br><span style="font-weight:400;color:var(--mut)">227 Nguyễn Văn Cừ, Q.5, TP.HCM (sơ đồ bên dưới)</span></span></div>
+        <div class="row"><b class="lb">Liên hệ</b><span class="vl"><span class="badge-dot"></span><a href="tel:0584606179" style="color:var(--ink)">0584 606 179</a> <span style="font-weight:400;color:var(--mut)">(Zalo · Messenger · Telegram)</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="mapsec" id="map">
+  <div class="wrap reveal">
+    <span class="kicker">Đường đi & gửi xe</span>
+    <h2 class="sec">Sơ đồ Cơ sở 1</h2>
+    <p class="sub">227 Nguyễn Văn Cừ · pin đỏ là cổng chính, nơi mình chờ đón bạn</p>
+  </div>
+  <div class="map-scale"><div id="mapBox">
+    <div style="position:absolute;left:0;top:0;width:60px;height:1000px;background:#E6D9BD;display:flex;align-items:center;justify-content:center"><div style="writing-mode:vertical-rl;font-size:14px;font-weight:700;letter-spacing:2px;color:#8A7A55">ĐẠI HỌC SƯ PHẠM TP.HCM</div></div>
+    <div style="position:absolute;left:958px;top:0;width:42px;height:1000px;background:#E6D9BD;display:flex;align-items:center;justify-content:center"><div style="writing-mode:vertical-rl;font-size:13px;font-weight:700;letter-spacing:2px;color:#8A7A55">THPT CHUYÊN LÊ HỒNG PHONG</div></div>
+    <div class="rd" style="left:552px;top:190px;width:76px;height:810px"></div>
+    <div class="rd" style="left:60px;top:555px;width:898px;height:60px"></div>
+    <div class="rd" style="left:150px;top:80px;width:40px;height:500px"></div>
+    <div style="position:absolute;left:530px;top:640px;width:16px;height:310px;background:#8FB573;border-radius:8px"></div>
+    <div style="position:absolute;left:634px;top:640px;width:16px;height:310px;background:#8FB573;border-radius:8px"></div>
+    <div class="b" style="left:200px;top:108px;width:748px;height:70px;background:var(--amber);justify-content:center"><div class="nm">Tòa F</div></div>
+    <div class="b" style="left:118px;top:116px;width:74px;height:56px;background:var(--amber);justify-content:center"><div class="nm" style="font-size:18px">H</div></div>
+    <div class="b" style="left:228px;top:208px;width:100px;height:330px;background:var(--amber)"><div class="nm">Tòa C</div></div>
+    <div class="b" style="left:452px;top:208px;width:100px;height:330px;background:var(--amber)">
+      <div class="nm">Tòa B</div>
+      <div class="fn">B.01<br>P. Kế hoạch – Tài chính</div>
+      <div class="fn" style="background:#FFF;border-radius:6px;padding:4px 5px;margin-top:8px">B.02<br>P. ĐÀO TẠO</div>
+      <div class="fn" style="margin-top:8px">ATM · nạp/rút tiền<br>(tầng trệt)</div>
+    </div>
+    <div class="b" style="left:700px;top:208px;width:100px;height:330px;background:var(--amber)">
+      <div class="nm">Tòa A</div>
+      <div class="fn" style="background:#FFF;border-radius:6px;padding:4px 5px;margin-top:8px">A.02<br>P. CÔNG TÁC<br>SINH VIÊN</div>
+    </div>
+    <div class="b" style="left:856px;top:208px;width:100px;height:330px;background:var(--amber)"><div class="nm">Tòa E</div></div>
+    <div class="b" style="left:342px;top:198px;width:96px;height:340px;background:var(--blue);color:#FFF">
+      <div class="nm" style="font-size:16px;margin-top:4px">KHU<br>TỰ HỌC</div><div class="fn">mở cả ngày</div>
+      <div class="fn" style="background:#FFF;color:var(--ink);border-radius:6px;padding:2px 8px;margin-top:auto">WC</div>
+    </div>
+    <div class="b" style="left:78px;top:230px;width:60px;height:300px;background:var(--blue);color:#FFF;justify-content:center"><div style="writing-mode:vertical-rl;font-weight:800;font-size:16px;letter-spacing:2px">CANTEEN</div></div>
+    <div style="position:absolute;left:584px;top:538px"><svg width="34" height="46" viewBox="0 0 34 46" role="img" aria-label="Cột cờ"><rect x="4" y="2" width="3" height="44" fill="#6B6353"></rect><path d="M7 3 L31 9 L7 15 Z" fill="#D7362B"></path></svg></div>
+    <div class="b" style="left:228px;top:638px;width:292px;height:312px;background:var(--accent);color:#FFF;padding:16px 10px">
+      <div class="nm" style="font-size:34px">Tòa I</div>
+      <div style="width:84%;margin-top:12px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;font-weight:600;text-align:left">
+        <div style="background:#FFF;color:var(--ink);border-radius:7px;padding:6px 10px">Tầng trệt · <b>HỘI TRƯỜNG I</b> — nơi diễn ra lễ</div>
+        <div style="background:rgba(255,255,255,.18);border-radius:7px;padding:6px 10px">Tầng 5 · <b>I.53</b> VP Khoa CNTT</div>
+        <div style="background:rgba(255,255,255,.18);border-radius:7px;padding:6px 10px">Tầng 9–10 · <b>THƯ VIỆN</b></div>
+        <div style="background:var(--teal);color:#FFF;border-radius:7px;padding:6px 10px"><b>P</b> · Tầng hầm · Bãi giữ xe · xe máy</div>
+      </div>
+    </div>
+    <div class="b" style="left:84px;top:14px;width:132px;height:62px;background:var(--green);justify-content:center"><div class="nm" style="font-size:19px">GĐ 2</div></div>
+    <div class="b" style="left:700px;top:648px;width:160px;height:100px;background:var(--green);justify-content:center"><div class="nm" style="font-size:22px">GĐ 1</div></div>
+    <div class="b" style="left:700px;top:760px;width:160px;height:54px;background:var(--blue);color:#FFF;justify-content:center"><div class="fn" style="margin:0;font-size:12.5px">VĂN PHÒNG THÔNG TIN</div></div>
+    <div class="b" style="left:846px;top:856px;width:106px;height:92px;background:var(--blue);color:#FFF;justify-content:center"><div class="fn" style="margin:0;font-size:12.5px">TRUNG TÂM<br>TIN HỌC</div></div>
+    <div class="b" style="left:118px;top:872px;width:100px;height:66px;background:var(--blue);color:#FFF;justify-content:center"><div class="fn" style="margin:0;font-size:11.5px">QUẦY<br>GIÁO TRÌNH</div></div>
+    <div class="chip" style="left:716px;top:910px;background:var(--teal);color:#FFF;font-size:11.5px"><b>P</b> vào cổng giữ xe →</div>
+    <div class="chip" style="left:794px;top:822px;background:var(--red);color:#FFF;font-size:11.5px">! CAO ĐIỂM giờ vào học</div>
+    <div class="chip" style="left:372px;top:560px;background:#2F6FA3;color:#FFF">● nước uống</div>
+    <div class="chip" style="left:742px;top:620px;background:#2F6FA3;color:#FFF">● nước uống</div>
+    <div class="chip" style="left:916px;top:560px;background:#8C8778;color:#FFF">WC</div>
+    <div style="position:absolute;left:60px;top:982px;width:430px;height:8px;background:#5A5548"></div>
+    <div style="position:absolute;left:660px;top:982px;width:190px;height:8px;background:#5A5548"></div>
+    <div style="position:absolute;left:920px;top:982px;width:38px;height:8px;background:#5A5548"></div>
+    <div style="position:absolute;left:568px;top:858px;animation:bob2 1.6s infinite"><svg width="44" height="56" viewBox="0 0 44 56" role="img" aria-label="Cổng chính"><path d="M22 54 C22 54 6 32 6 18 A16 16 0 0 1 38 18 C38 32 22 54 22 54 Z" fill="#D7362B" stroke="#FFF" stroke-width="3"></path><circle cx="22" cy="18" r="6.5" fill="#FFF"></circle></svg></div>
+    <div class="chip" style="left:508px;top:916px;background:var(--red);color:#FFF;font-weight:800">LỄ TỐT NGHIỆP · CHECK-IN</div>
+    <div class="chip" style="left:510px;top:948px;font-size:13px;font-weight:800;background:var(--ink);color:#FFF">▲ CỔNG CHÍNH</div>
+    <div class="chip" style="left:838px;top:948px;background:var(--ink);color:#FFF">▲ Cổng bãi giữ xe</div>
+    <div style="position:absolute;left:0;top:1000px;width:1000px;height:50px;background:#3C3A36;display:flex;align-items:center;justify-content:center">
+      <div style="border-top:2px dashed #BFB9A9;width:88%;position:absolute"></div>
+      <div style="background:#3C3A36;position:relative;padding:0 14px;color:#EDE8DA;font-size:13px;font-weight:700;letter-spacing:1px">ĐƯỜNG NGUYỄN VĂN CỪ</div>
+      <div class="chip" style="left:704px;top:3px;background:var(--teal);color:#FFF;font-size:11px"><b>P</b> THPT Chuyên Lê Hồng Phong · xe máy →</div>
+      <div class="chip" style="left:640px;top:26px;background:var(--teal);color:#FFF;font-size:11px"><b>P</b> ↓ NowZone · B1 xe máy / B2 ô tô — qua cầu bộ hành</div>
+    </div>
+  </div></div>
+  <style>@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}</style>
+  <div class="legend reveal">
+    <div>
+      <span class="lg"><span class="sw" style="background:var(--amber)"></span>Khu học – phòng ban</span>
+      <span class="lg"><span class="sw" style="background:var(--accent)"></span>Tòa I – Hội trường lễ</span>
+      <span class="lg"><span class="sw" style="background:var(--green)"></span>Giảng đường GĐ 1, 2</span>
+      <span class="lg"><span class="sw" style="background:var(--blue)"></span>Dịch vụ – tiện ích</span>
+      <span class="lg"><span class="sw" style="background:var(--teal)"></span>P – gửi xe</span>
+      <span class="lg"><span class="sw" style="background:var(--red);border-radius:50%"></span>Cổng chính – check-in</span>
+    </div>
+    <div class="hd">GỬI XE</div>
+    <div class="cols2">
+      <div class="qf"><b style="background:var(--teal)">P</b><span>Trong trường: hầm tòa I <span class="vt">XE MÁY</span> — vào cổng giữ xe bên phải, <b style="background:none;color:var(--red);padding:0">ùn tắc giờ cao điểm</b></span></div>
+      <div class="qf"><b style="background:var(--teal)">P</b><span>Hầm B1 TTTM NowZone (đối diện) <span class="vt">XE MÁY</span> <span class="vt">Ô TÔ · B2</span> — qua cầu bộ hành; rộng, ít hết chỗ</span></div>
+      <div class="qf"><b style="background:var(--teal)">P</b><span>THPT Chuyên Lê Hồng Phong (sát bên phải) <span class="vt">XE MÁY</span> — giá bình dân</span></div>
+      <div class="qf"><b style="background:var(--teal)">P</b><span>Bãi 235 Nguyễn Văn Cừ (phía Cầu Ông Lãnh) <span class="vt">XE MÁY</span> <span class="vt">Ô TÔ</span> — 24/24, ~10.000đ/ngày</span></div>
+      <div class="qf"><b style="background:var(--teal)">P</b><span>ĐH Sư phạm sát bên <span class="vt">XE MÁY</span> — cổng 280 An Dương Vương (~120 m)</span></div>
+    </div>
+    <div class="hd">TÌM NHANH</div>
+    <div class="cols2">
+      <div class="qf"><b>Trệt I</b>Hội trường I — nơi diễn ra lễ tốt nghiệp</div>
+      <div class="qf"><b>B.02</b>Phòng Đào tạo — tầng trệt tòa B</div>
+      <div class="qf"><b>A.02</b>Phòng Công tác Sinh viên — tòa A</div>
+      <div class="qf"><b>I.53</b>VP Khoa CNTT — tầng 5 tòa I</div>
+      <div class="qf"><b>9–10</b>Thư viện — tầng 9–10 tòa I</div>
+      <div class="qf"><b>WC</b>Cạnh khu tự học &amp; gần tòa E</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal" id="gallery">
+  <div class="wrap reveal">
+    <span class="kicker">4 năm thanh xuân</span>
+    <h2 class="sec">Những mảnh ký ức</h2>
+    <p class="sub">chạm vào ảnh để xem lớn — kéo xuống còn nhiều nữa</p>
+  </div>
+  <div class="strip" id="strip1"></div>
+  <div class="strip rev" id="strip2"></div>
+  <div class="wrap"><div class="polar" id="polar"></div></div>
+</section>
+
+<!-- PRINT -->
+<section class="printsec">
+  <span class="kicker" style="color:var(--amber)">Mang theo lời mời</span>
+  <h2 class="sec" style="color:#FFF9EF">In thiệp mời</h2>
+  <p style="opacity:.75;font-size:14px;max-width:460px;margin:6px auto 28px">Tải thiệp (ảnh PNG) gồm thông tin buổi lễ, ảnh chính và sơ đồ đường đi — có tên của bạn trên thiệp.</p>
+  <button class="btn" id="btnPrint">🖨 In thiệp của bạn</button>
+</section>
+<footer>Trần Thái Nhật · nhat2sg · Lễ tốt nghiệp 06/12/2026 · made with ♥</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb-ov" id="lb" onclick="this.classList.remove('on')"><img id="lbImg" alt=""></div>
+
+<!-- HIDDEN CARD -->
+<div id="card">
+  <div class="c-kick">THIỆP MỜI</div>
+  <h1>Lễ Tốt Nghiệp</h1>
+  <div style="font-weight:700;letter-spacing:2px;color:var(--mut)">TRẦN THÁI NHẬT · nhat2sg</div>
+  <div class="c-dear" id="dearCard"></div>
+  <img class="c-main" src="assets/main.jpg" alt="">
+  <div class="c-rows">
+    <div><b>Thời gian:</b> 16:00 – 17:00</div>
+    <div><b>Ngày:</b> Chúa Nhật, 06/12/2026</div>
+    <div><b>Địa điểm:</b> ĐH Khoa học Tự nhiên – Cơ sở 1</div>
+    <div style="font-size:16px;color:var(--mut)">227 Nguyễn Văn Cừ, Quận 5, TP.HCM · Hội trường I</div>
+    <div><b>Liên hệ:</b> 0584 606 179 (Zalo · Messenger · Telegram)</div>
+  </div>
+  <img class="c-map" id="cardMap" alt="">
+  <div class="c-foot">Sự hiện diện của bạn là niềm vinh hạnh của mình ♥</div>
+</div>
+
+<script>
+/* ----- guest name from /<tên>, ?to= or # ----- */
+function guestName(){
+  const q=new URLSearchParams(location.search).get('to');
+  if(q) return q.trim();
+  if(location.hash.length>1) return decodeURIComponent(location.hash.slice(1)).replace(/\+/g,' ').trim();
+  const skip=new Set(['','graduation','index.html','404.html']);
+  const seg=location.pathname.split('/').filter(s=>!skip.has(s.toLowerCase()));
+  return seg.length?decodeURIComponent(seg[seg.length-1]).replace(/\+/g,' ').trim():'';
+}
+const g=guestName();
+if(g){
+  document.getElementById('dearHero').textContent='Thân gửi '+g+',';
+  document.getElementById('dearCard').textContent='Thân gửi '+g;
+  document.title='Thân gửi '+g+' · Lễ Tốt Nghiệp Trần Thái Nhật';
+}else{
+  document.getElementById('dearCard').textContent='Thân gửi bạn';
+}
+
+/* ----- confetti ----- */
+const cols=['#DD7757','#F0C364','#86B29B','#7FA7C9','#D7362B'];
+const cf=document.getElementById('confetti');
+for(let i=0;i<40;i++){const s=document.createElement('span');s.className='confetti';
+s.style.left=Math.random()*100+'%';s.style.background=cols[i%cols.length];
+s.style.animationDuration=(6+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*10)+'s';
+s.style.borderRadius=Math.random()>.5?'50%':'2px';cf.appendChild(s);}
+
+/* ----- map responsive scale ----- */
+function fitMap(){const box=document.getElementById('mapBox');
+const w=Math.min(document.documentElement.clientWidth,1000);
+const sc=w/1000;box.style.transform='scale('+sc+')';
+box.parentElement.style.height=(1050*sc)+'px';}
+addEventListener('resize',fitMap);fitMap();
+
+/* ----- gallery ----- */
+const N=21,imgs=[];for(let i=1;i<=N;i++)imgs.push('assets/k'+String(i).padStart(2,'0')+'.jpg');
+function fillStrip(el,list){list.concat(list).forEach(src=>{const im=new Image();im.src=src;im.loading='lazy';im.onclick=()=>openLb(src);el.appendChild(im);});}
+fillStrip(document.getElementById('strip1'),imgs.filter((_,i)=>i%2===0));
+fillStrip(document.getElementById('strip2'),imgs.filter((_,i)=>i%2===1));
+const polar=document.getElementById('polar');
+imgs.forEach((src,i)=>{const d=document.createElement('div');d.className='pol';
+d.style.setProperty('--r',((i%2?1:-1)*(1.5+Math.random()*2.5))+'deg');
+d.innerHTML='<img loading="lazy" src="'+src+'">';d.onclick=()=>openLb(src);polar.appendChild(d);});
+function openLb(src){document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('on');}
+
+/* ----- scroll reveal ----- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal,.pol').forEach(el=>io.observe(el));
+
+/* ----- print card ----- */
+document.getElementById('btnPrint').onclick=async function(){
+  const btn=this;btn.disabled=true;btn.textContent='Đang tạo thiệp…';
+  try{
+    const mapCv=await html2canvas(document.getElementById('mapBox'),{scale:.8,backgroundColor:'#F4EEE1',onclone:d=>{const b=d.getElementById('mapBox');b.style.transform='none';b.parentElement.style.height='1050px';}});
+    document.getElementById('cardMap').src=mapCv.toDataURL('image/jpeg',.9);
+    const cv=await html2canvas(document.getElementById('card'),{scale:2,useCORS:true,backgroundColor:'#FBF8F1'});
+    const a=document.createElement('a');
+    a.download='thiep-moi'+(g?'-'+g.replace(/\s+/g,'-'):'')+'.png';
+    a.href=cv.toDataURL('image/png');a.click();
+  }catch(e){alert('Không tạo được thiệp: '+e.message);}
+  btn.disabled=false;btn.textContent='🖨 In thiệp của bạn';
+};
+</script>
+</body>
+</html>
